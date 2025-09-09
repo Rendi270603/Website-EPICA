@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login & Registrasi - EPICA</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'tosca': '#10B981',
+                        'tosca-dark': '#059669',
+                        'tosca-light': '#34D399'
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        .gradient-bg {
+            background: linear-gradient(135deg, #10B981 0%, #34D399 100%);
+        }
+
+        .glass-effect {
+            backdrop-filter: blur(10px);
+            background: rgba(255, 255, 255, 0.95);
+        }
+
+        .input-focus:focus {
+            border-color: #10B981;
+            box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.1);
+        }
+
+        .slide-up {
+            animation: slideUp 0.5s ease-out;
+        }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+    </style>
+</head>
+<link rel="stylesheet" href="style.css">
+
+<body class="min-h-screen gradient-bg flex items-center justify-center p-4">
+    <!-- Main Container -->
+    <div class="w-full max-w-md">
+        <!-- Logo Section -->
+        <div class="text-center mb-8 slide-up">
+            <div
+                class="inline-flex items-center justify-center w-20 h-20 bg-white rounded-full shadow-lg mb-4 overflow-hidden animate-float">
+                <img src="logo.png" alt="Logo" class="w-16 h-16 object-contain" />
+            </div>
+            <h1 class="text-3xl font-bold text-white mb-2">EPICA</h1>
+            <p class="text-white/80">Selamat datang kembali</p>
+        </div>
+
+        <!-- Login Form -->
+        <div class="glass-effect rounded-2xl shadow-2xl p-8 slide-up" style="animation-delay: 0.2s">
+            <div class="mb-6">
+                <div class="flex bg-gray-100 rounded-xl p-1 mb-6">
+                    <button id="loginTab"
+                        class="flex-1 py-2 px-4 rounded-lg text-sm font-medium transition-all duration-200 bg-tosca text-white">
+                        Masuk
+                    </button>
+                    <button id="registerTab"
+                        class="flex-1 py-2 px-4 rounded-lg text-sm font-medium transition-all duration-200 text-gray-600 hover:text-tosca">
+                        Daftar
+                    </button>
+                </div>
+            </div>
+
+            <!-- Login Form -->
+            <form id="loginForm" class="space-y-4">
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-2">Pilih Metode Login</label>
+                    <select id="loginMethod"
+                        class="w-full px-4 py-3 border border-gray-300 rounded-xl input-focus transition-all duration-200">
+                        <option value="phone">Nomor Telepon</option>
+                        <option value="whatsapp">WhatsApp</option>
+                        <option value="email">Email</option>
+                        <option value="facebook">Facebook</option>
+                    </select>
+                </div>
+
+                <div id="inputContainer">
+                    <input type="tel" id="phoneInput" placeholder="Masukkan nomor telepon"
+                        class="w-full px-4 py-3 border border-gray-300 rounded-xl input-focus transition-all duration-200">
+                </div>
+
+                <div id="passwordContainer">
+                    <input type="password" id="passwordInput" placeholder="Kata sandi"
+                        class="w-full px-4 py-3 border border-gray-300 rounded-xl input-focus transition-all duration-200">
+                </div>
+
+                <div class="flex items-center justify-between text-sm">
+                    <label class="flex items-center">
+                        <input type="checkbox" class="w-4 h-4 text-tosca border-gray-300 rounded focus:ring-tosca">
+                        <span class="ml-2 text-gray-600">Ingat saya</span>
+                    </label>
+                    <a href="#" class="text-tosca hover:text-tosca-dark font-medium">Lupa kata sandi?</a>
+                </div>
+
+                <a href="mulai.html"
+                    class="w-full block text-center bg-tosca hover:bg-tosca-dark text-white font-semibold py-3 px-4 rounded-xl transition-all duration-200 transform hover:scale-105 shadow-lg">
+                    Masuk
+                </a>
+
+            </form>
+
+            <!-- Register Form (Hidden by default) -->
+            <form id="registerForm" class="space-y-4 hidden">
+                <div>
+                    <input type="text" placeholder="Nama lengkap"
+                        class="w-full px-4 py-3 border border-gray-300 rounded-xl input-focus transition-all duration-200">
+                </div>
+
+                <div>
+                    <input type="email" placeholder="Email"
+                        class="w-full px-4 py-3 border border-gray-300 rounded-xl input-focus transition-all duration-200">
+                </div>
+
+                <div>
+                    <input type="tel" placeholder="Nomor telepon"
+                        class="w-full px-4 py-3 border border-gray-300 rounded-xl input-focus transition-all duration-200">
+                </div>
+
+                <div>
+                    <input type="password" placeholder="Kata sandi"
+                        class="w-full px-4 py-3 border border-gray-300 rounded-xl input-focus transition-all duration-200">
+                </div>
+
+                <div>
+                    <input type="password" placeholder="Konfirmasi kata sandi"
+                        class="w-full px-4 py-3 border border-gray-300 rounded-xl input-focus transition-all duration-200">
+                </div>
+
+                <div class="flex items-center text-sm">
+                    <input type="checkbox" class="w-4 h-4 text-tosca border-gray-300 rounded focus:ring-tosca">
+                    <span class="ml-2 text-gray-600">Saya setuju dengan <a href="#"
+                            class="text-tosca hover:text-tosca-dark">syarat dan ketentuan</a></span>
+                </div>
+
+                <button type="submit"
+                    class="w-full bg-tosca hover:bg-tosca-dark text-white font-semibold py-3 px-4 rounded-xl transition-all duration-200 transform hover:scale-105 shadow-lg">
+                    Daftar Sekarang
+                </button>
+            </form>
+
+            <!-- Social Login Divider -->
+            <div class="my-6 flex items-center">
+                <div class="flex-1 border-t border-gray-300"></div>
+                <span class="px-4 text-sm text-gray-500">atau</span>
+                <div class="flex-1 border-t border-gray-300"></div>
+            </div>
+
+            <!-- Social Login Buttons -->
+            <div class="space-y-3">
+                <button id="facebookBtn"
+                    class="w-full flex items-center justify-center px-4 py-3 border border-gray-300 rounded-xl hover:bg-gray-50 transition-all duration-200">
+                    <svg class="w-5 h-5 text-blue-600 mr-3" fill="currentColor" viewBox="0 0 24 24">
+                        <path
+                            d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z" />
+                    </svg>
+                    <span class="text-gray-700 font-medium">Lanjutkan dengan Facebook</span>
+                </button>
+
+                <button id="whatsappBtn"
+                    class="w-full flex items-center justify-center px-4 py-3 border border-gray-300 rounded-xl hover:bg-gray-50 transition-all duration-200">
+                    <svg class="w-5 h-5 text-green-500 mr-3" fill="currentColor" viewBox="0 0 24 24">
+                        <path
+                            d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893A11.821 11.821 0 0020.465 3.63z" />
+                    </svg>
+                    <span class="text-gray-700 font-medium">Lanjutkan dengan WhatsApp</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Verification Modal -->
+    <div id="verificationModal"
+        class="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center p-4 hidden z-50">
+        <div class="bg-white rounded-2xl p-8 max-w-md w-full">
+            <div class="text-center">
+                <div class="w-16 h-16 bg-tosca-light rounded-full flex items-center justify-center mx-auto mb-4">
+                    <svg class="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                            d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
+                    </svg>
+                </div>
+                <h3 class="text-xl font-bold text-gray-900 mb-2">Verifikasi Diperlukan</h3>
+                <p id="verificationText" class="text-gray-600 mb-6">Kami telah mengirimkan kode OTP ke nomor telepon
+                    Anda.</p>
+
+                <div class="flex justify-center space-x-2 mb-6">
+                    <input type="text" maxlength="1"
+                        class="w-12 h-12 text-center border border-gray-300 rounded-lg input-focus text-lg font-semibold">
+                    <input type="text" maxlength="1"
+                        class="w-12 h-12 text-center border border-gray-300 rounded-lg input-focus text-lg font-semibold">
+                    <input type="text" maxlength="1"
+                        class="w-12 h-12 text-center border border-gray-300 rounded-lg input-focus text-lg font-semibold">
+                    <input type="text" maxlength="1"
+                        class="w-12 h-12 text-center border border-gray-300 rounded-lg input-focus text-lg font-semibold">
+                    <input type="text" maxlength="1"
+                        class="w-12 h-12 text-center border border-gray-300 rounded-lg input-focus text-lg font-semibold">
+                    <input type="text" maxlength="1"
+                        class="w-12 h-12 text-center border border-gray-300 rounded-lg input-focus text-lg font-semibold">
+                </div>
+
+                <button id="verifyBtn"
+                    class="w-full bg-tosca hover:bg-tosca-dark text-white font-semibold py-3 px-4 rounded-xl transition-all duration-200 mb-4">
+                    Verifikasi
+                </button>
+
+                <p class="text-sm text-gray-500">
+                    Tidak menerima kode?
+                    <button class="text-tosca hover:text-tosca-dark font-medium">Kirim ulang</button>
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Success Modal -->
+    <div id="successModal"
+        class="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center p-4 hidden z-50">
+        <div class="bg-white rounded-2xl p-8 max-w-md w-full text-center">
+            <div class="w-16 h-16 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                <svg class="w-8 h-8 text-green-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
+                </svg>
+            </div>
+            <h3 class="text-xl font-bold text-gray-900 mb-2">Login Berhasil!</h3>
+            <p class="text-gray-600 mb-6">Anda akan diarahkan ke halaman utama dalam beberapa detik.</p>
+            <div class="w-full bg-gray-200 rounded-full h-2">
+                <div id="progressBar" class="bg-tosca h-2 rounded-full transition-all duration-1000" style="width: 0%">
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Tab switching
+        const loginTab = document.getElementById('loginTab');
+        const registerTab = document.getElementById('registerTab');
+        const loginForm = document.getElementById('loginForm');
+        const registerForm = document.getElementById('registerForm');
+
+        loginTab.addEventListener('click', () => {
+            loginTab.classList.add('bg-tosca', 'text-white');
+            loginTab.classList.remove('text-gray-600');
+            registerTab.classList.remove('bg-tosca', 'text-white');
+            registerTab.classList.add('text-gray-600');
+            loginForm.classList.remove('hidden');
+            registerForm.classList.add('hidden');
+        });
+
+        registerTab.addEventListener('click', () => {
+            registerTab.classList.add('bg-tosca', 'text-white');
+            registerTab.classList.remove('text-gray-600');
+            loginTab.classList.remove('bg-tosca', 'text-white');
+            loginTab.classList.add('text-gray-600');
+            registerForm.classList.remove('hidden');
+            loginForm.classList.add('hidden');
+        });
+
+        // Login method change
+        const loginMethod = document.getElementById('loginMethod');
+        const inputContainer = document.getElementById('inputContainer');
+        const passwordContainer = document.getElementById('passwordContainer');
+        const phoneInput = document.getElementById('phoneInput');
+
+        loginMethod.addEventListener('change', (e) => {
+            const method = e.target.value;
+
+            if (method === 'facebook') {
+                inputContainer.style.display = 'none';
+                passwordContainer.style.display = 'none';
+            } else {
+                inputContainer.style.display = 'block';
+                passwordContainer.style.display = 'block';
+
+                switch (method) {
+                    case 'phone':
+                        phoneInput.type = 'tel';
+                        phoneInput.placeholder = 'Masukkan nomor telepon';
+                        break;
+                    case 'whatsapp':
+                        phoneInput.type = 'tel';
+                        phoneInput.placeholder = 'Masukkan nomor WhatsApp';
+                        break;
+                    case 'email':
+                        phoneInput.type = 'email';
+                        phoneInput.placeholder = 'Masukkan alamat email';
+                        break;
+                }
+            }
+        });
+
+        // Form submissions
+        loginForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            handleLogin();
+        });
+
+        registerForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            handleRegister();
+        });
+
+        // Social login buttons
+        document.getElementById('facebookBtn').addEventListener('click', () => {
+            handleSocialLogin('Facebook');
+        });
+
+        document.getElementById('whatsappBtn').addEventListener('click', () => {
+            handleSocialLogin('WhatsApp');
+        });
+
+        function handleLogin() {
+            const method = loginMethod.value;
+
+            if (method === 'facebook') {
+                handleSocialLogin('Facebook');
+            } else {
+                showVerificationModal(method);
+            }
+        }
+
+        function handleRegister() {
+            showVerificationModal('email');
+        }
+
+        function handleSocialLogin(platform) {
+            // Simulate social login
+            setTimeout(() => {
+                showSuccessModal();
+            }, 1000);
+        }
+
+        function showVerificationModal(method) {
+            const modal = document.getElementById('verificationModal');
+            const text = document.getElementById('verificationText');
+
+            switch (method) {
+                case 'phone':
+                case 'whatsapp':
+                    text.textContent = 'Kami telah mengirimkan kode OTP ke nomor telepon Anda.';
+                    break;
+                case 'email':
+                    text.textContent = 'Kami telah mengirimkan kode verifikasi ke email Anda.';
+                    break;
+            }
+
+            modal.classList.remove('hidden');
+        }
+
+        // OTP input handling
+        const otpInputs = document.querySelectorAll('#verificationModal input[type="text"]');
+        otpInputs.forEach((input, index) => {
+            input.addEventListener('input', (e) => {
+                if (e.target.value.length === 1 && index < otpInputs.length - 1) {
+                    otpInputs[index + 1].focus();
+                }
+            });
+
+            input.addEventListener('keydown', (e) => {
+                if (e.key === 'Backspace' && e.target.value === '' && index > 0) {
+                    otpInputs[index - 1].focus();
+                }
+            });
+        });
+
+        // Verify button
+        document.getElementById('verifyBtn').addEventListener('click', () => {
+            document.getElementById('verificationModal').classList.add('hidden');
+            showSuccessModal();
+        });
+
+        function showSuccessModal() {
+            const modal = document.getElementById('successModal');
+            const progressBar = document.getElementById('progressBar');
+
+            modal.classList.remove('hidden');
+
+            // Animate progress bar
+            setTimeout(() => {
+                progressBar.style.width = '100%';
+            }, 100);
+
+            // Redirect after 3 seconds
+            setTimeout(() => {
+                modal.classList.add('hidden');
+                alert('Selamat datang di halaman utama aplikasi!');
+            }, 3000);
+        }
+    </script>
+    <script>(function () { function c() { var b = a.contentDocument || a.contentWindow.document; if (b) { var d = b.createElement('script'); d.innerHTML = "window.__CF$cv$params={r:'97beff588107fde7',t:'MTc1NzM0MDI5Mi4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);"; b.getElementsByTagName('head')[0].appendChild(d) } } if (document.body) { var a = document.createElement('iframe'); a.height = 1; a.width = 1; a.style.position = 'absolute'; a.style.top = 0; a.style.left = 0; a.style.border = 'none'; a.style.visibility = 'hidden'; document.body.appendChild(a); if ('loading' !== document.readyState) c(); else if (window.addEventListener) document.addEventListener('DOMContentLoaded', c); else { var e = document.onreadystatechange || function () { }; document.onreadystatechange = function (b) { e(b); 'loading' !== document.readyState && (document.onreadystatechange = e, c()) } } } })();</script>
+</body>
+
+</html>
